@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Selección de Personaje</title>
+  <!-- Enlace a Bulma -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <style>
+ 
+      body {
+        
+  background-image: url('https://wallpapercave.com/wp/wp3298501.jpg');
+  background-size: auto;          /* Hace que cubra toda la pantalla */
+  background-position: center;     /* Centra la imagen */
+  background-attachment: fixed;    /* Hace que el fondo no se mueva al hacer scroll */
+  color: white;
+    min-height: 100vh;               /* Asegura que cubra toda la altura */
+      position: relative;
+      z-index: 0;
+}
+  .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+  }
+        .character-card {
+      cursor: pointer;
+      transition: transform 0.2s, border 0.3s;
+      background-color: rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+    }
+
+    .character-card:hover {
+      transform: scale(1.05);
+      border: 2px solid #d6ec2f;
+    }
+
+    .selected {
+      border: 2px solid #dc2db3;
+    }
+
+    img {
+      border-radius: 6px;
+    }
+    .character-card {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .character-card:hover {
+      transform: scale(1.05);
+      border: 2px solid #d6ec2f;
+    }
+    .selected {
+      border: 2px solid #dc2db3;
+    }
+    #characterDetail {
+  background-color: rgba(0, 0, 0, 0.4); /* fondo semitransparente */
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+}
+
+#charLore {
+  font-size: 1.1em;
+  margin-top: 10px;
+  line-height: 1.4em;
+}
+    
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="title has-text-centered">Selección de Personaje</h1>
+      <div class="columns">
+        
+        <!-- GRID DE PERSONAJES -->
+        <div class="column is-two-thirds">
+          <div class="columns is-multiline" id="characterGrid">
+            <!-- Aquí van los personajes (se llenan con JS) -->
+          </div>
+        </div>
+
+        <!-- DETALLE DEL PERSONAJE -->
+        <div class="column">
+          <h2 class="subtitle">Detalle del personaje seleccionado</h2>
+          <div id="characterDetail">
+            <h3 id="charName" class="title is-4">Selecciona un personaje</h3>
+            <figure class="image is-128x128">
+              <img id="charImage" src="" alt="Personaje">
+            </figure>
+            <p id="charLore">Aquí aparecerá la descripción del personaje.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Personajes de Mortal KOmbat, dar click para ver la seleccion del personaje dejando de ser miniatura 
+    const personajes = [
+      { nombre: "Sonya Blade",jpg: "img/sonya.jpg", lore: "Oficial de las fuerzas especiales, protectora de la Tierra" },
+      { nombre: "Tania", jpg: "img/Tania.jpg", lore: "Guerrera reblede, rápida y letal" },
+      { nombre: "Jade", jpg: "img/Jade.jpg", lore: "Protectora silenciosa y maestra con el bastón" },
+      { nombre: "Mileenana", jpg: "img/MILENA.jpg", lore: "Mitad humana, mitad monstruo. Su sonrisa es tan moratl como sus dagas" },
+      { nombre: "Kitana", jpg: "img/Kitana.jpg", lore: "Princesa guerrera con alma noble.Domina el arte de los abanicos" },
+      { nombre: "Scorpion", jpg: "img/scorpion.jpg", lore: "Guerrero resucitado consumido por la venganza." },
+        { nombre: "Asset brazo", jpg: "img/asset mano .jpg", lore: "Elemento de fuerza para batllas de gran poder, eliminador de guerreros" },
+          { nombre: "Asset pierna ", jpg: "img/asset pierna .jpg", lore: "Complemento de pierna con habilidades de canguro y fuerza robotica" },
+           { nombre: "Mustache", jpg: "img/Mustache.jpg", lore: "Señor de la guerra con mostacho" },
+        { nombre: "Wave", jpg: "img/WEave.jpg", lore: "Una cabeza de estambre para tejer" },
+          { nombre: "Murky ", jpg: "img/Murky.jpg", lore: "Corazón con serpientes " }, 
+          { nombre: "Deer", jpg: "img/deer.jpg", lore: "Venado con estilo venom" },
+        { nombre: "Starfish", jpg: "img/Starfish.jpg", lore: "Mujer sensual en la playa" },
+          { nombre: "Shredded ", jpg: "img/Shredded.jpg", lore: "CPingüino rockero" },
+           { nombre: "Sweep", jpg: "img/Sweep.jpg", lore: "Ratón de shrek barriendo " },
+          { nombre: "Trunk ", jpg: "img/Trunk.jpg", lore: "Arbol con serenidad" },
+           { nombre: "Yakult", jpg: "img/yakult.jpg", lore: "La mejor bebida del mundo" },
+          { nombre: "Sting", jpg: "img/Sting.jpg", lore: "Medusa" },
+];
+
+ 
+    const grid = document.getElementById("characterGrid");
+    const charName = document.getElementById("charName");
+    const charjpg = document.getElementById("charjpg");
+    const charLore = document.getElementById("charLore");
+
+    // Crear tarjetas de personaje
+    personajes.forEach((p, index) => {
+      const div = document.createElement("div");
+      div.className = "column is-one-quarter";
+      div.innerHTML = `
+        <div class="box has-text-centered character-card" data-index="${index}">
+          <figure class="image is-128x128 is-inline-block">
+            <img src="${p.jpg}" alt="${p.nombre}">
+          </figure>
+          <p>${p.nombre}</p>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+
+    // Detectar clics
+    grid.addEventListener("click", e => {
+      const card = e.target.closest(".character-card");
+      if (!card) return;
+
+      document.querySelectorAll(".character-card").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+
+      const p = personajes[card.dataset.index];
+      charName.textContent = p.nombre;
+      charImage.src = p.jpg;
+      charLore.textContent = p.lore;
+    });
+  </script>
+</body>
+</html>

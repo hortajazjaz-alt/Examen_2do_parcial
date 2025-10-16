@@ -1,0 +1,21 @@
+.elementoPadre{
+    display:flex;
+}
+.contenedero{
+    width:20%;
+    height: 150px;
+}
+.main-slider{
+    background-color:rgb(rgb(207, 64, 64), rgb(90, 220, 90), rgb(25, 125, 56));
+}
+
+.img-center{
+    display: block;
+    margin: auto;
+    width: 100%;
+
+}
+
+.text-slider{
+    color: tomato;
+}
